@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tabela de Precificação Quadrify</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f4ff;
+      --surface:#ffffff;
+      --border:#e8e2ff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --purple:#6d28d9;
+      --orange:#ff6a00;
+      --shadow:0 12px 32px rgba(15,23,42,.07);
+      --radius-xl:26px;
+      --radius-lg:18px;
+      --container:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(124,58,237,.10), transparent 24%),
+        radial-gradient(circle at top right, rgba(255,106,0,.08), transparent 20%),
+        linear-gradient(180deg, #f5f2ff 0%, #ffffff 34%, #fbfbff 100%);
+    }
+    .container{width:min(var(--container),calc(100% - 40px));margin:0 auto}
+    .hero-wrap{padding:34px 0 18px}
+    .hero{
+      background:linear-gradient(135deg, #5b21b6 0%, #7c3aed 48%, #ff6a00 100%);
+      color:#fff;
+      border-radius:32px;
+      box-shadow:0 28px 70px rgba(91,33,182,.22);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero::before,
+    .hero::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,.10);
+    }
+    .hero::before{width:320px;height:320px;top:-120px;right:-100px}
+    .hero::after{width:240px;height:240px;bottom:-90px;left:-70px}
+    .hero-inner{
+      padding:34px;
+      position:relative;
+      z-index:1;
+    }
+    .brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+    .logo{
+      width:54px;height:54px;border-radius:18px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.18);
+      display:grid;place-items:center;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+      font-weight:900;font-size:22px;letter-spacing:-.04em;
+    }
+    .brand-text strong{display:block;font-size:20px;letter-spacing:-.03em}
+    .brand-text span{font-size:13px;opacity:.90}
+    h1{margin:0;font-size:42px;line-height:1.02;letter-spacing:-.055em}
+    .hero p{margin:14px 0 0;font-size:15px;line-height:1.65;max-width:62ch;color:rgba(255,255,255,.92)}
+
+    .section{padding:12px 0 40px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card-head{
+      padding:22px 22px 16px;
+      background:linear-gradient(180deg, #fcfbff 0%, #f7f3ff 100%);
+      border-bottom:1px solid var(--border);
+    }
+    .card h2{margin:0;font-size:24px;letter-spacing:-.04em}
+    .table-wrap{padding:10px 16px 16px}
+    table{width:100%;border-collapse:collapse}
+    thead th{
+      text-align:left;padding:14px 12px;font-size:12px;font-weight:800;color:var(--muted);
+      background:#f8f6ff;border-bottom:1px solid var(--border);
+    }
+    tbody td{
+      padding:15px 12px;border-bottom:1px solid #efeafd;font-size:14px;vertical-align:middle;
+    }
+    tbody tr:last-child td{border-bottom:none}
+    tbody tr:hover{background:#fcfbff}
+    .price{font-weight:900;color:#3b1d91;font-size:17px;text-align:right;white-space:nowrap}
+    .highlight-row td{
+      background:linear-gradient(90deg, rgba(109,40,217,.07), rgba(255,106,0,.06));
+      font-weight:800;
+    }
+    @media (max-width: 960px){
+      .grid{grid-template-columns:1fr}
+      h1{font-size:34px}
+    }
+    @media print{
+      body{background:#fff}
+      .hero,.card{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-wrap">
+    <div class="container">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="brand">
+            <div class="logo">Q</div>
+            <div class="brand-text">
+              <strong>Quadrify</strong>
+              <span>Pesquisa e Inteligência</span>
+            </div>
+          </div>
+          <h1>Tabela de Precificação Quadrify</h1>
+          <p>Estrutura comercial com valores unitários por faixa populacional e preços de pacote por quantidade de municípios.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <h2>Preço unitário por faixa populacional</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Faixa populacional do município</th>
+                  <th style="text-align:right;">Preço sugerido</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-row">
+                  <td>Capital</td>
+                  <td class="price">R$ 6.000</td>
+                </tr>
+                <tr>
+                  <td>Acima de 1.000.000 habitantes</td>
+                  <td class="price">R$ 4.000</td>
+                </tr>
+                <tr>
+                  <td>500.000 – 1.000.000</td>
+                  <td class="price">R$ 3.200</td>
+                </tr>
+                <tr>
+                  <td>200.000 – 500.000</td>
+                  <td class="price">R$ 2.400</td>
+                </tr>
+                <tr>
+                  <td>100.000 – 200.000</td>
+                  <td class="price">R$ 1.800</td>
+                </tr>
+                <tr>
+                  <td>50.000 – 100.000</td>
+                  <td class="price">R$ 1.200</td>
+                </tr>
+                <tr>
+                  <td>20.000 – 50.000</td>
+                  <td class="price">R$ 800</td>
+                </tr>
+                <tr>
+                  <td>10.000 – 20.000</td>
+                  <td class="price">R$ 500</td>
+                </tr>
+                <tr>
+                  <td>Até 10.000 habitantes</td>
+                  <td class="price">R$ 300</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Preço por número de municípios</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Quantidade de cidades</th>
+                  <th style="text-align:right;">Preço do pacote</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-row">
+                  <td>Todas as cidades do estado</td>
+                  <td class="price">R$ 38.000</td>
+                </tr>
+                <tr>
+                  <td>40 cidades</td>
+                  <td class="price">R$ 30.000</td>
+                </tr>
+                <tr>
+                  <td>30 cidades</td>
+                  <td class="price">R$ 26.000</td>
+                </tr>
+                <tr>
+                  <td>20 cidades</td>
+                  <td class="price">R$ 22.000</td>
+                </tr>
+                <tr>
+                  <td>10 cidades</td>
+                  <td class="price">R$ 14.000</td>
+                </tr>
+                <tr>
+                  <td>5 cidades (exceto capital)</td>
+                  <td class="price">R$ 8.400</td>
+                </tr>
+                <tr>
+                  <td>1 cidade (avulsa)</td>
+                  <td class="price">Preço pela tabela populacional</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
